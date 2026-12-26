@@ -42,3 +42,13 @@ No fake live sensor feed, model response or cloud synchronization is claimed. On
 - `python -m unittest discover -s tests -v`: **26/26 passed**. Adds tests/test_store_setup.py: a store created with db/schema.sql first then starts the app (key generated, WAL mode, patient_id column); a store that already has records and has lost its key still refuses to start and never gets a replacement key.
 - `scripts/pi_init_db.py` run on fresh real and demo folders, and run twice on the same folder (idempotent): integrity ok, WAL mode, expected tables and row counts.
 - Not tested: running on Raspberry Pi OS / ARM64, the systemd unit, Linux file permissions (chmod has no effect on Windows), and the hotspot or captive portal (not built yet).
+
+## Interface, languages, Wellness centre and hotspot, verified 2026-12-26 (Windows 10, Python 3.14.7)
+
+- `python -m unittest discover -s tests -v`: **29/29 passed** (adds tests/test_portal.py: phones' connectivity checks are redirected to the Health Hub, the Pi's own addresses are served normally, and the redirect is off unless `BRB_PORTAL_URL` is set).
+- `node --check` on every file in `web/`: passed.
+- `python tests/ui_smoke.py`: passed, updated for the globe language menu and the sidebar Sign out item.
+- Languages (browser check of staff and portal pages in Thai, Karen and Myanmar): interface text changes with the globe menu, no page errors. Text still in English is user data (item names, patients, units, sources) or the safety notices deliberately left untranslated in Thai and Karen.
+- Wellness centre carousel (browser check): all 36 tips appear once per round, no tip repeats back to back, no two tips from the same topic are adjacent, the card changes on its own after about 9 seconds, hover holds it, switching language keeps the same card, a return visit shows a new tip, and the card fits a mobile screen.
+- Raspberry Pi 5 (Raspberry Pi OS 64-bit, NVMe): installed with `scripts/pi_install.sh`; the `brb` demo service runs on port 8080 and the `brb-hotspot` hotspot is active on wlan0.
+- Not tested: a power-off and reboot of the Pi (the service, portal firewall and hotspot are all set to start on boot), captive-portal pop-ups on a range of phones, native-speaker review of the Thai, Karen and Myanmar translations, and clinical review of the wellness tips.

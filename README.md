@@ -2,12 +2,15 @@
 
 Offline-first community health hackathon prototype for Raspberry Pi and laptops.
 
-A self-contained FastAPI / SQLite web application with a responsive, dependency-free local frontend. No cloud account, app store or JavaScript build step is required. All demonstration records are synthetic. **Unvalidated prototype, not a clinical medical device. Do not enter real patient data.**
+A self-contained FastAPI / SQLite web application with a responsive, dependency-free local frontend. No cloud account, app store or JavaScript build step is required. It runs on a laptop or on a Raspberry Pi 5 that serves its own open Wi-Fi hotspot with a captive portal. The staff interface is available in English, Thai, Karen and Myanmar. All demonstration records are synthetic. **Unvalidated prototype, not a clinical medical device. Do not enter real patient data.**
 
 ## 1. Quick start (macOS / Linux / Raspberry Pi OS)
 
-Setup needs internet once to install Python packages and optionally download the Ollama model. After that the core application works on the local network. Use Python 3.10 or newer (tested with 3.12).
+Setup needs internet once to install Python packages and optionally download the Ollama model. After that the core application works on the local network. Use Python 3.11 or newer (tested with 3.12 and 3.14; the Pi installer requires 3.11+).
 
+The source is in a private GitHub repository. With access:
+
+    git clone https://github.com/Khunnaingpyaehtun/bio-resilience-box.git
     cd bio-resilience-box
     python3 -m venv .venv
     source .venv/bin/activate
@@ -21,12 +24,14 @@ Open **http://127.0.0.1:8080**. Click a demo role to fill the sign-in form.
 | medic | demo-pass-2026 | Patient care, inventory, handover, environment, wellness |
 | doctor | demo-pass-2026 | Patient care, inventory, handover, environment, wellness |
 | leader | demo-pass-2026 | Inventory, environment, wellness; no patient records or handover |
-| Community member | No login | Wellness education only |
+| patient | demo-pass-2026 | Own read-only health record and the Wellness centre |
+| Community member | No login | Public Health Hub and Wellness centre |
 
 Demo mode writes synthetic data into demo-data/. On restarting the server, saved records remain. Sessions are in memory; sign in again after a restart. To reset the demo, stop the server, move or delete ONLY the demo-data directory, then run the demo launcher again.
 
 ## 2. Windows (PowerShell)
 
+    git clone https://github.com/Khunnaingpyaehtun/bio-resilience-box.git
     cd bio-resilience-box
     py -m venv .venv
     .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -75,16 +80,23 @@ In Doctor Handover, click **Check model** and **Generate administrative summary*
 API: https://docs.ollama.com/api/chat and https://docs.ollama.com/api/tags
 Models: https://ollama.com/library/llama3.2
 
-## 4. Raspberry Pi / LAN demonstration
+## 4. Raspberry Pi 5 and Wi-Fi hotspot
 
-Full step-by-step Pi 5 guide (OS, SQLite database, service on boot, backups): **docs/PI5_SETUP.md**. Database files: `db/schema.sql` (tables) and `scripts/pi_init_db.py` (creates/checks the store and keys). Service file: `scripts/brb.service`. One-command installer: `sudo bash scripts/pi_install.sh`. Open Wi-Fi hotspot with captive portal: `sudo bash scripts/pi_hotspot.sh --country TH`.
+Full step-by-step guide (OS, SQLite database, service on boot, hotspot, backups, updates): **docs/PI5_SETUP.md**.
 
-On your existing local hotspot, run this command only with synthetic demo data:
+- One-command installer: `sudo bash scripts/pi_install.sh`. It installs the app to `/opt/bio-resilience-box`, creates the demo store in `/var/lib/brb-demo` and enables the `brb` systemd service on port 8080, so the app starts on every boot.
+- Open Wi-Fi hotspot with captive portal: `sudo bash /opt/bio-resilience-box/scripts/pi_hotspot.sh --country TH`. It creates the open network **"Health Hub"** at `10.42.0.1`, also started on every boot. Phones that join see "Sign in to network" and land on the Health Hub.
+- On the hotspot, open **http://10.42.0.1** (plain `http://`; `https://` addresses can't be redirected). The hotspot gives no internet access.
+- On the wired/home network, open `http://PI_IP:8080` (for example `http://192.168.1.60:8080`).
+- Shut down with `sudo shutdown -h now` before removing power, so the database isn't damaged mid-write.
+
+Database files: `db/schema.sql` (tables) and `scripts/pi_init_db.py` (creates/checks the store and keys). Service file: `scripts/brb.service`.
+
+To run demo mode on an existing local network instead, with synthetic data only:
 
     python run.py --demo --host 0.0.0.0 --port 8080
-    hostname -I
 
-Connect a phone/laptop to the isolated local Wi-Fi and open http://PI_HOTSPOT_IP:8080, replacing PI_HOTSPOT_IP with your actual host address. The app does not create a hotspot or captive portal itself. Use your existing NetworkManager / hostapd configuration and test local client access. Do not port-forward demo mode to internet; demo passwords are public.
+Do not port-forward demo mode to the internet; demo passwords are public. The hotspot is open and unencrypted, so treat it as a test network until real accounts, HTTPS and SSH keys are in place.
 
 Non-demo mode is still an unvalidated prototype and does not seed any data. Provision a local staff account:
 
@@ -105,13 +117,16 @@ Configure a suitable certificate trusted by client devices first. Do not bypass 
 - Medical Inventory: add stock, edit batch and expiry, record positive/negative movements, reject negative stock, calculate estimated restock from manually entered historical usage and time to delivery.
 - Doctor Handover: optional local AI summary; choose patient records; export an encrypted .brb package; preview import then accept new records, skip duplicates and protect conflicting records. Package uses scrypt + AES-GCM. Explicit manual transfer, not automatic cross-device sync. Share password separately.
 - Environmental Health: manual temperature/humidity observations, measured arsenic/pH/conductivity test records and unknown/restricted status. No sensor simulation, live data feed, water safety certification or diagnosis. Conductivity and pH do not measure arsenic.
-- Community Wellness: English and Myanmar draft educational guides, readable without sign-in. Content needs local clinical review. No therapy, diagnosis or prescription.
+- Wellness centre (Health Awareness Flashcards): 36 draft tips in six topics (rest and sleep, movement and comfort, emotional wellbeing, food and nutrition, water and hygiene, continuity of care), each in English and Myanmar with a headline, short message, a "Try this" action and a source (WHO, CDC or UNICEF). One card is shown at a time and changes every 9 seconds, in random order across all topics: every tip appears once per round, with no two tips from the same topic back to back. Hovering or focusing the card holds it; arrow keys and swipes move between tips. Content lives in `web/wellness-tips.json` and loads offline. Marked as draft until reviewed by a qualified health professional. No diagnosis, medication advice or detox claims.
 
 - Community Health Hub (add-on): public, no sign-in, Burmese first with English switch. Six draft awareness articles, a self-report form (multi-select concerns, optional onset/severity/urgent concern, optional measured reading, 500-character message, explicit permission) and a help page that only shows locally configured contacts (none by default; edit `HELP_CONTACTS` in community_content.py). Reports are saved as encrypted `health_report` records with an idempotent `request_id`; the person gets a neutral `BRB-…` receipt only. Staff (medic/doctor) review them under **Community reports**: status NEW → IN_REVIEW → FOLLOW_UP_PLANNED → CLOSED, manual patient link, optional visit created from a report and labelled self-reported/unverified. Leaders cannot see reports. Reports are never sent to Ollama or included in handover packages. No triage, diagnosis or emergency dispatch.
 
 - Patient role: a medic or doctor can give a patient their own read-only login from the patient's details (or `python manage.py <username> --role patient --patient-id <uuid>`). A patient sees only **My health record** (own name/code, age group, next follow-up, visit dates, recorded symptoms and measurements) and the **Wellness library**. Staff-only fields (review priority, staff notes) are hidden. Patient sessions end after 30 minutes; removing the login signs the patient out. Demo login: `patient` / `demo-pass-2026` (linked to Learner A-014).
 
-Static local CSS/JavaScript, no CDN. Responsive navigation, search, forms, alert statuses, import previews, calculations and database writes are implemented.
+- Interface and languages: a globe menu beside the user avatar (and on the sign-in page) switches between ENG, ไทย (Thai), ကညီ (Karen) and မြန်မာ (Myanmar). Translations are in `web/i18n-dict.js`, applied live by `web/i18n-runtime.js`; dates follow the chosen locale. User-entered data (names, item names, notes) is not translated. Urgent and permission notices stay in English in Thai and Karen until those translations are reviewed. All translations need review by native speakers before field use.
+- Layout: one-blue visual style, a sidebar that collapses to icons with tooltips, plain-text status labels, and "Stock at a glance" charts in compact cards.
+
+Static local CSS/JavaScript and bundled fonts (Hanken Grotesk, Inter in `web/fonts`), no CDN. The page's Content Security Policy blocks inline styles and remote assets.
 
 ## 6. Demo flow
 
@@ -135,15 +150,14 @@ Database and key are created on first run. Shut down app before copying the full
 
 Staff access enforced server-side. Passwords salted and scrypt-hashed. Session tokens not stored in browser local storage; expire after 8 hours. Logout invalidates session. Revision checks reject stale edits. Audit entries note actor, operation, record ID and time, not full medical notes.
 
-Before field deployment: review consent, retention, data minimization, device seizure risk, access administration, security, clinical protocol, translation and content. Review conflicts manually; skipped records are not synchronized. Implement validated sensor integration if needed. Current app does not include automatic sync, captive portal, full EHR interoperability, record-deletion workflow, admin-facing audit UI or medical-device certification.
+Before field deployment: review consent, retention, data minimization, device seizure risk, access administration, security, clinical protocol, translation and content. Review conflicts manually; skipped records are not synchronized. Implement validated sensor integration if needed. Current app does not include automatic sync, HTTPS on the hotspot, full EHR interoperability, record-deletion workflow, admin-facing audit UI or medical-device certification.
 
 ## 8. Tests
 
     python -m unittest discover -s tests -v
-    node --check web/app.js
-    node --check web/community.js
+    for f in web/*.js; do node --check "$f"; done
 
-Tests use temporary synthetic data and no real Ollama installation. AI request contract tested with mocked HTTP response, not real model output. Real inference test: run scripts/check-ollama.py after model installation.
+29 tests cover the API, roles, encryption, handover, the Health Hub, the patient role, store setup and the captive-portal redirect. Tests use temporary synthetic data and no real Ollama installation. AI request contract tested with mocked HTTP response, not real model output. Real inference test: run scripts/check-ollama.py after model installation.
 
 Optional UI smoke test requires Playwright with functioning Chromium:
 
@@ -160,15 +174,21 @@ See TEST_REPORT.md for verified results and limitations.
 - manage.py — create local staff account
 - requirements.txt
 - web/index.html, styles.css, app.js — responsive local UI
-- scripts/setup-ollama.sh, check-ollama.py
-- community_content.py — Health Hub articles, report options, help contacts (draft content)
+- web/charts.js — "Stock at a glance" charts
+- web/wellness.js, wellness-tips.json — Wellness centre flashcard carousel and its content
+- web/i18n-dict.js, i18n-runtime.js — Thai, Karen and Myanmar interface translations
+- web/fonts/ — bundled fonts
 - web/community.js — public Health Hub and staff Community reports inbox
+- community_content.py — Health Hub articles, report options, help contacts (draft content)
 - db/schema.sql — SQLite schema for inspection or manual setup
-- tests/test_api.py, test_community.py (spec acceptance tests), ui_smoke.py
-- README.md and TEST_REPORT.md
+- scripts/pi_install.sh, pi_init_db.py, brb.service — Pi 5 installer, database setup, systemd unit
+- scripts/pi_hotspot.sh — open Wi-Fi hotspot with captive portal
+- scripts/setup-ollama.sh, check-ollama.py
+- tests/test_api.py, test_community.py (spec acceptance tests), test_patient_role.py, test_store_setup.py, test_portal.py, ui_smoke.py
+- docs/PI5_SETUP.md, README.md and TEST_REPORT.md
 
 ## မြန်မာလို အသုံးပြုနည်း
 
 Zip ဖိုင်ဖြည်ပြီး Python virtual environment ဖန်တီးပါ။ Requirements install လုပ်ပြီး python run.py --demo ဖြင့် စပါ။ Browser မှာ localhost:8080 ဖွင့်ပါ။ medic၊ doctor၊ leader အတွက် ကွဲပြားသော login roles ပါဝင်သည်။ Demo လူနာဒေတာများသည် စမ်းသပ်ရန် ဖန်တီးထားသော synthetic data များသာဖြစ်သည်။ စခန်းအစစ်တွင် လူနာမှတ်တမ်းထည့်ရန် မသင့်သေးပါ။
 
-Ollama ကို ကိုယ်တိုင် CLI ဖြင့် install လုပ်ပြီး model pull လုပ်ပါ။ မထည့်ထားသေးလည်း core features များသုံးနိုင်သည်။ AI summary ကို အမှန်တကယ် Ollama response ရမှသာ ပြမည်။ Wi-Fi hotspot ကို သင့် existing Pi network ဖြင့် configure လုပ်ပါ။ Hardware sensors ကို live ချိတ်ထားခြင်း မရှိသေးပါ။
+Ollama ကို ကိုယ်တိုင် CLI ဖြင့် install လုပ်ပြီး model pull လုပ်ပါ။ မထည့်ထားသေးလည်း core features များသုံးနိုင်သည်။ AI summary ကို အမှန်တကယ် Ollama response ရမှသာ ပြမည်။ Raspberry Pi ပေါ်တွင် sudo bash scripts/pi_hotspot.sh ဖြင့် "Health Hub" Wi-Fi hotspot ကို ဖွင့်နိုင်သည်။ Hotspot နှင့် ချိတ်ပြီးနောက် browser တွင် http://10.42.0.1 ကို ဖွင့်ပါ။ Hardware sensors ကို live ချိတ်ထားခြင်း မရှိသေးပါ။

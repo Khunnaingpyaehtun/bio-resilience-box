@@ -211,7 +211,22 @@ pi$ sudo systemctl start brb
 ```
 
 ### Updating the app later
-Copy the new project as in Step 4. Unpack it to `/opt` again; the data in `/var/lib` isn't touched. Then run `sudo .venv/bin/pip install -r requirements.txt` and `sudo systemctl restart brb`. The app upgrades the database tables itself on start.
+Pack and copy the new project as in Quick install step 1, then on the Pi:
+```bash
+pi$ cd ~ && tar -xzf brb.tgz && sudo bash ~/bio-resilience-box/scripts/pi_install.sh
+```
+The installer stops the service, replaces the app in `/opt`, updates the Python packages and starts it again. The data and keys in `/var/lib` aren't touched, and the app upgrades the database tables itself on start. The hotspot settings stay in place.
+
+### Shutting down and powering on
+Shut down before removing power, so the database isn't cut off mid-write:
+```bash
+pi$ sudo shutdown -h now
+```
+Wait for the green light to stop flashing, then unplug. On power-on, the app, the portal firewall and the hotspot all start by themselves (about 30–60 seconds). To check:
+```bash
+pi$ systemctl is-active brb brb-portal ollama   # "active" for each (ollama only if installed)
+pi$ nmcli -t -f NAME,DEVICE connection show --active   # brb-hotspot on wlan0
+```
 
 ---
 
