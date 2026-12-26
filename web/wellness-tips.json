@@ -1,0 +1,780 @@
+{
+ "version": "1.0-draft",
+ "status": "draft",
+ "review_note": {
+  "en": "Draft educational content. A qualified health professional must review it before field use. It does not diagnose or replace a health worker.",
+  "mm": "ပညာပေးမူကြမ်း ဖြစ်သည်။ လုပ်ငန်းခွင်တွင် မသုံးမီ အရည်အချင်းပြည့်မီသော ကျန်းမာရေးပညာရှင်က စစ်ဆေးရမည်။ ရောဂါရှာဖွေခြင်း မဟုတ်ပါ၊ ကျန်းမာရေးဝန်ထမ်းကို အစားမထိုးပါ။"
+ },
+ "ui": {
+  "title": {
+   "en": "Health awareness flashcards",
+   "mm": "ကျန်းမာရေး အသိပညာ ကတ်များ"
+  },
+  "subtitle": {
+   "en": "One tip at a time, picked at random from every topic. Works offline.",
+   "mm": "ခေါင်းစဉ်အားလုံးမှ ကျပန်းရွေးထားသော အကြံပြုချက် တစ်ခုချင်းစီ။ အင်တာနက်မလိုပါ။"
+  },
+  "next": {
+   "en": "Next tip",
+   "mm": "နောက်အကြံပြုချက်"
+  },
+  "tip_of": {
+   "en": "Tip {n} of {total}",
+   "mm": "အကြံပြုချက် {total} ခုအနက် {n}"
+  },
+  "try": {
+   "en": "Try this",
+   "mm": "လုပ်ကြည့်ပါ"
+  },
+  "source": {
+   "en": "Source",
+   "mm": "ကိုးကား"
+  },
+  "draft": {
+   "en": "Draft",
+   "mm": "မူကြမ်း"
+  },
+  "prev": {
+   "en": "Previous",
+   "mm": "ယခင်"
+  },
+  "pause": {
+   "en": "Pause",
+   "mm": "ခဏရပ်ရန်"
+  },
+  "play": {
+   "en": "Play",
+   "mm": "ဆက်ပြရန်"
+  }
+ },
+ "sources": {
+  "cdc_sleep": {
+   "name": "CDC: About sleep (AASM recommendations)",
+   "url": "https://www.cdc.gov/sleep/about/index.html"
+  },
+  "who_malaria": {
+   "name": "WHO: Malaria fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+  },
+  "who_activity": {
+   "name": "WHO: Physical activity fact sheet (2020 guidelines)",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+  },
+  "who_stress": {
+   "name": "WHO: Doing What Matters in Times of Stress",
+   "url": "https://www.who.int/publications/i/item/9789240003927"
+  },
+  "who_mhgap": {
+   "name": "WHO: Mental health in emergencies fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies"
+  },
+  "unicef_children": {
+   "name": "UNICEF: Supporting children's mental health in emergencies",
+   "url": "https://www.unicef.org/protection/mental-health-psychosocial-support-in-emergencies"
+  },
+  "who_food": {
+   "name": "WHO: Five keys to safer food",
+   "url": "https://www.who.int/publications/i/item/9789241594639"
+  },
+  "who_diet": {
+   "name": "WHO: Healthy diet fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+  },
+  "who_salt": {
+   "name": "WHO: Salt reduction fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction"
+  },
+  "who_breastfeeding": {
+   "name": "WHO/UNICEF: Infant and young child feeding",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+  },
+  "cdc_handwashing": {
+   "name": "CDC: Clean hands",
+   "url": "https://www.cdc.gov/clean-hands/about/index.html"
+  },
+  "cdc_water": {
+   "name": "CDC: Making water safe in an emergency",
+   "url": "https://www.cdc.gov/water-emergency/about/index.html"
+  },
+  "who_wash": {
+   "name": "WHO: Drinking-water fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
+  },
+  "cdc_heat": {
+   "name": "CDC: Heat and health (staying hydrated)",
+   "url": "https://www.cdc.gov/heat-health/about/index.html"
+  },
+  "who_diarrhoea": {
+   "name": "WHO: Diarrhoeal disease fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+  },
+  "who_sanitation": {
+   "name": "WHO: Sanitation fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/sanitation"
+  },
+  "who_ncd": {
+   "name": "WHO: Hypertension fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+  },
+  "who_continuity": {
+   "name": "WHO: Noncommunicable diseases in emergencies",
+   "url": "https://www.who.int/teams/noncommunicable-diseases/integrated-care/ncds-in-emergencies"
+  },
+  "who_immunization": {
+   "name": "WHO/UNICEF: Immunization coverage fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/immunization-coverage"
+  },
+  "who_tb": {
+   "name": "WHO: Tuberculosis fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  },
+  "who_anc": {
+   "name": "WHO: Antenatal care recommendations (2016)",
+   "url": "https://www.who.int/publications/i/item/9789241549912"
+  }
+ },
+ "categories": [
+  {
+   "id": "rest",
+   "icon": "moon",
+   "tone": "rest",
+   "title": {
+    "en": "Rest & sleep",
+    "mm": "အိပ်စက်ခြင်းနှင့် အနားယူခြင်း"
+   },
+   "cards": [
+    {
+     "id": "rest-01",
+     "source": "cdc_sleep",
+     "headline": {
+      "en": "Sleep needs change with age",
+      "mm": "အသက်အလိုက် အိပ်ချိန် လိုအပ်ချက် ကွာခြားသည်"
+     },
+     "message": {
+      "en": "Adults aged 18–60 need 7 or more hours a night. Teenagers 13–18 need 8–10 hours, and children 6–12 need 9–12 hours.",
+      "mm": "အသက် ၁၈–၆၀ လူကြီးများ တစ်ညလျှင် ၇ နာရီ နှင့်အထက် အိပ်ရန်လိုသည်။ အသက် ၁၃–၁၈ ဆယ်ကျော်သက်များ ၈–၁၀ နာရီ၊ အသက် ၆–၁၂ ကလေးများ ၉–၁၂ နာရီ လိုအပ်သည်။"
+     },
+     "action": {
+      "en": "Plan a bedtime that gives each person in your family enough hours for their age.",
+      "mm": "မိသားစုဝင်တစ်ဦးစီ ၎င်းတို့အသက်အတွက် လုံလောက်သော နာရီ အိပ်နိုင်ရန် အိပ်ချိန်ကို စီစဉ်ပါ။"
+     }
+    },
+    {
+     "id": "rest-02",
+     "source": "cdc_sleep",
+     "headline": {
+      "en": "Young children need the most sleep",
+      "mm": "ကလေးငယ်များ အိပ်ချိန် ပိုလိုအပ်သည်"
+     },
+     "message": {
+      "en": "Children aged 1–2 need 11–14 hours in 24 hours, and children 3–5 need 10–13 hours. Daytime naps count.",
+      "mm": "အသက် ၁–၂ နှစ် ကလေးများ ၂၄ နာရီအတွင်း ၁၁–၁၄ နာရီ၊ အသက် ၃–၅ နှစ် ကလေးများ ၁၀–၁၃ နာရီ အိပ်ရန် လိုသည်။ နေ့လယ်အိပ်ချိန်လည်း ထည့်တွက်ပါသည်။"
+     },
+     "action": {
+      "en": "Keep a calm bedtime routine, like washing and a quiet story, and allow daytime naps.",
+      "mm": "ရေချိုး၊ ပုံပြင်တိုးတိုးပြော စသည့် အေးဆေးသော အိပ်ရာဝင်အလေ့အထ ထားပြီး နေ့လယ်အိပ်ခွင့် ပေးပါ။"
+     }
+    },
+    {
+     "id": "rest-03",
+     "source": "cdc_sleep",
+     "headline": {
+      "en": "Keep a regular sleep time",
+      "mm": "ပုံမှန်အချိန် အိပ်ပါ"
+     },
+     "message": {
+      "en": "Going to bed and waking up at about the same time each day helps your body rest better.",
+      "mm": "နေ့စဉ် တူညီသော အချိန်ခန့်တွင် အိပ်ရာဝင်ပြီး နိုးထခြင်းက ခန္ဓာကိုယ်ကို ပိုကောင်းစွာ အနားယူစေသည်။"
+     },
+     "action": {
+      "en": "Try to wake at the same time each morning, even after a poor night.",
+      "mm": "ညက အိပ်မကောင်းခဲ့လျှင်ပင် မနက်တိုင်း တူညီသောအချိန်တွင် နိုးရန် ကြိုးစားပါ။"
+     }
+    },
+    {
+     "id": "rest-04",
+     "source": "cdc_sleep",
+     "headline": {
+      "en": "Make your sleeping space calmer",
+      "mm": "အိပ်သည့်နေရာကို ပိုအေးဆေးအောင် လုပ်ပါ"
+     },
+     "message": {
+      "en": "Darkness, less noise and fresh air help sleep. In shared shelters this can be hard, so small changes matter.",
+      "mm": "မှောင်ခြင်း၊ ဆူညံသံနည်းခြင်းနှင့် လေကောင်းလေသန့်ရခြင်းက အိပ်စက်ရာတွင် အထောက်အကူဖြစ်သည်။ မျှဝေနေထိုင်ရသော နေရာများတွင် ခက်ခဲနိုင်သဖြင့် အပြောင်းအလဲ အသေးလေးများပင် အရေးကြီးသည်။"
+     },
+     "action": {
+      "en": "Cover your eyes with a soft cloth if there is light, and avoid tea or coffee in the evening.",
+      "mm": "အလင်းရောင်ရှိလျှင် အဝတ်ပျော့ဖြင့် မျက်လုံးကို အုပ်ပြီး ညနေပိုင်း လက်ဖက်ရည် သို့မဟုတ် ကော်ဖီ ရှောင်ပါ။"
+     }
+    },
+    {
+     "id": "rest-05",
+     "source": "who_malaria",
+     "headline": {
+      "en": "Sleep under a treated net",
+      "mm": "ဆေးစိမ်ခြင်ထောင်အောက်တွင် အိပ်ပါ"
+     },
+     "message": {
+      "en": "Where there is malaria, sleeping under an insecticide-treated net every night protects adults and children from mosquito bites.",
+      "mm": "ငှက်ဖျားရှိသော နေရာများတွင် ညတိုင်း ဆေးစိမ်ခြင်ထောင်အောက်၌ အိပ်ခြင်းက လူကြီးနှင့် ကလေးများကို ခြင်ကိုက်ခြင်းမှ ကာကွယ်ပေးသည်။"
+     },
+     "action": {
+      "en": "Tuck the net under your mat every night and tie up any holes.",
+      "mm": "ညတိုင်း ခြင်ထောင်ကို ဖျာအောက်သို့ ထိုးသွင်းပြီး အပေါက်များကို ချည်နှောင်ပိတ်ပါ။"
+     }
+    },
+    {
+     "id": "rest-06",
+     "source": "cdc_sleep",
+     "headline": {
+      "en": "Ongoing tiredness is worth checking",
+      "mm": "အမြဲ ပင်ပန်းနေလျှင် စစ်ဆေးသင့်သည်"
+     },
+     "message": {
+      "en": "Feeling very sleepy during the day for weeks, or loud snoring with pauses in breathing, can have a health cause.",
+      "mm": "ရက်သတ္တပတ်များစွာ နေ့ဘက်တွင် အလွန်အိပ်ငိုက်ခြင်း သို့မဟုတ် အသက်ရှူရပ်သွားသလိုဖြစ်ပြီး ဟောက်သံကျယ်ခြင်းသည် ကျန်းမာရေး အကြောင်းရင်း ရှိနိုင်သည်။"
+     },
+     "action": {
+      "en": "Tell a health worker if poor sleep or daytime sleepiness lasts more than a few weeks.",
+      "mm": "အိပ်မပျော်ခြင်း သို့မဟုတ် နေ့ဘက်အိပ်ငိုက်ခြင်း ရက်သတ္တပတ် အနည်းငယ်ထက် ကြာလျှင် ကျန်းမာရေးဝန်ထမ်းကို ပြောပါ။"
+     }
+    }
+   ]
+  },
+  {
+   "id": "movement",
+   "icon": "activity",
+   "tone": "movement",
+   "title": {
+    "en": "Movement & comfort",
+    "mm": "ကိုယ်လက်လှုပ်ရှားမှု"
+   },
+   "cards": [
+    {
+     "id": "move-01",
+     "source": "who_activity",
+     "headline": {
+      "en": "Adults: aim for 150 minutes a week",
+      "mm": "လူကြီးများ – တစ်ပတ်လျှင် မိနစ် ၁၅၀"
+     },
+     "message": {
+      "en": "WHO advises adults to do at least 150–300 minutes of moderate activity a week, such as brisk walking, carrying water or farm work.",
+      "mm": "WHO က လူကြီးများကို တစ်ပတ်လျှင် အနည်းဆုံး မိနစ် ၁၅၀–၃၀၀ အလယ်အလတ်လှုပ်ရှားမှု ပြုလုပ်ရန် အကြံပြုသည်။ ဥပမာ – သွက်သွက်လမ်းလျှောက်ခြင်း၊ ရေထမ်းခြင်း၊ လယ်ယာလုပ်ငန်း။"
+     },
+     "action": {
+      "en": "Split it up: 30 minutes on 5 days, or a few 10-minute walks each day.",
+      "mm": "ခွဲလုပ်ပါ – ၅ ရက် ရက်စဉ် မိနစ် ၃၀၊ သို့မဟုတ် နေ့စဉ် မိနစ် ၁၀ စီ လမ်းလျှောက်ခြင်း အကြိမ်အနည်းငယ်။"
+     }
+    },
+    {
+     "id": "move-02",
+     "source": "who_activity",
+     "headline": {
+      "en": "Children need 60 active minutes a day",
+      "mm": "ကလေးများ နေ့စဉ် မိနစ် ၆၀ လှုပ်ရှားရန်"
+     },
+     "message": {
+      "en": "Children and teenagers aged 5–17 should average at least 60 minutes of active play or exercise every day.",
+      "mm": "အသက် ၅–၁၇ ကလေးနှင့် ဆယ်ကျော်သက်များ နေ့စဉ် ပျမ်းမျှ အနည်းဆုံး မိနစ် ၆၀ တက်ကြွစွာ ကစားခြင်း သို့မဟုတ် လေ့ကျင့်ခန်း လုပ်သင့်သည်။"
+     },
+     "action": {
+      "en": "Make time for running games, skipping or football in a safe open area.",
+      "mm": "ဘေးကင်းသော ကွင်းပြင်တွင် ပြေးကစားခြင်း၊ ကြိုးခုန်ခြင်း၊ ဘောလုံးကန်ခြင်းအတွက် အချိန်ပေးပါ။"
+     }
+    },
+    {
+     "id": "move-03",
+     "source": "who_activity",
+     "headline": {
+      "en": "Break up long sitting",
+      "mm": "ကြာရှည်ထိုင်ခြင်းကို ဖြတ်ပါ"
+     },
+     "message": {
+      "en": "Sitting or lying down for long periods is linked to poorer health. Any movement is better than none.",
+      "mm": "အချိန်ကြာကြာ ထိုင်ခြင်း သို့မဟုတ် လှဲနေခြင်းသည် ကျန်းမာရေး ချို့ယွင်းခြင်းနှင့် ဆက်စပ်သည်။ မလှုပ်ရှားခြင်းထက် အနည်းငယ်လှုပ်ရှားခြင်းက ပိုကောင်းသည်။"
+     },
+     "action": {
+      "en": "About once an hour, stand up, stretch or walk for a few minutes.",
+      "mm": "တစ်နာရီလျှင် တစ်ကြိမ်ခန့် ထရပ်ပါ၊ ကိုယ်ဆန့်ပါ သို့မဟုတ် မိနစ်အနည်းငယ် လမ်းလျှောက်ပါ။"
+     }
+    },
+    {
+     "id": "move-04",
+     "source": "who_activity",
+     "headline": {
+      "en": "Strengthen muscles twice a week",
+      "mm": "တစ်ပတ်နှစ်ကြိမ် ကြွက်သားသန်မာအောင် လုပ်ပါ"
+     },
+     "message": {
+      "en": "Adults benefit from muscle-strengthening activity on 2 or more days a week.",
+      "mm": "လူကြီးများအတွက် တစ်ပတ်လျှင် ၂ ရက် နှင့်အထက် ကြွက်သားသန်မာစေသော လှုပ်ရှားမှု ပြုလုပ်ခြင်းက အကျိုးရှိသည်။"
+     },
+     "action": {
+      "en": "Try slow squats or pushing against a wall. Stop if you feel pain.",
+      "mm": "ဖြည်းဖြည်း ထိုင်ထခြင်း သို့မဟုတ် နံရံကို တွန်းခြင်း လုပ်ကြည့်ပါ။ နာကျင်လျှင် ရပ်ပါ။"
+     }
+    },
+    {
+     "id": "move-05",
+     "source": "who_activity",
+     "headline": {
+      "en": "Older adults: practise balance",
+      "mm": "သက်ကြီးများ – ဟန်ချက်ညီအောင် လေ့ကျင့်ပါ"
+     },
+     "message": {
+      "en": "Adults aged 65 and over should do balance and strength activities on 3 or more days a week to help prevent falls.",
+      "mm": "အသက် ၆၅ နှင့်အထက်များ လဲကျခြင်းမှ ကာကွယ်ရန် တစ်ပတ်လျှင် ၃ ရက် နှင့်အထက် ဟန်ချက်နှင့် ခွန်အားလေ့ကျင့်ခန်း လုပ်သင့်သည်။"
+     },
+     "action": {
+      "en": "Hold a wall or sturdy post and stand on one leg for a few seconds, then switch.",
+      "mm": "နံရံ သို့မဟုတ် ခိုင်ခံ့သော တိုင်ကို ကိုင်ပြီး ခြေတစ်ဖက်ဖြင့် စက္ကန့်အနည်းငယ် ရပ်ပါ၊ ထို့နောက် ခြေပြောင်းပါ။"
+     }
+    },
+    {
+     "id": "move-06",
+     "source": "who_activity",
+     "headline": {
+      "en": "Start small if you have a condition",
+      "mm": "ကျန်းမာရေးအခြေအနေရှိလျှင် အနည်းငယ်မှ စပါ"
+     },
+     "message": {
+      "en": "If you are pregnant, have a long-term illness or a recent injury, gentle activity is usually helpful, but the safe amount differs for each person.",
+      "mm": "ကိုယ်ဝန်ဆောင်ခြင်း၊ နာတာရှည်ရောဂါ သို့မဟုတ် မကြာသေးမီ ဒဏ်ရာရှိလျှင် ညင်သာသော လှုပ်ရှားမှုက များသောအားဖြင့် အထောက်အကူဖြစ်သော်လည်း ဘေးကင်းသည့်ပမာဏမှာ လူတစ်ဦးချင်း ကွာခြားသည်။"
+     },
+     "action": {
+      "en": "Ask a health worker what activity is safe for you, then build up slowly.",
+      "mm": "သင့်အတွက် ဘေးကင်းသော လှုပ်ရှားမှုကို ကျန်းမာရေးဝန်ထမ်းအား မေးပြီး ဖြည်းဖြည်းချင်း တိုးပါ။"
+     }
+    }
+   ]
+  },
+  {
+   "id": "emotional",
+   "icon": "wellness",
+   "tone": "emotional",
+   "title": {
+    "en": "Emotional wellbeing",
+    "mm": "စိတ်ပိုင်းဆိုင်ရာ ကျန်းမာရေး"
+   },
+   "cards": [
+    {
+     "id": "mind-01",
+     "source": "who_stress",
+     "headline": {
+      "en": "Stress reactions are common",
+      "mm": "စိတ်ဖိစီးမှု ခံစားရခြင်းမှာ ပုံမှန်ဖြစ်သည်"
+     },
+     "message": {
+      "en": "After hard events, feeling worried, sad, angry or unable to sleep is common. These feelings often ease with time and support.",
+      "mm": "ခက်ခဲသော အဖြစ်အပျက်များနောက်တွင် စိုးရိမ်ခြင်း၊ ဝမ်းနည်းခြင်း၊ ဒေါသထွက်ခြင်း သို့မဟုတ် အိပ်မပျော်ခြင်း ဖြစ်တတ်သည်။ ဤခံစားချက်များသည် အချိန်နှင့် အထောက်အပံ့ဖြင့် များသောအားဖြင့် သက်သာလာသည်။"
+     },
+     "action": {
+      "en": "Notice and name the feeling to yourself. It can help you feel more in control.",
+      "mm": "ခံစားချက်ကို သတိပြုပြီး ကိုယ့်ကိုယ်ကိုယ် အမည်တပ်ပြောကြည့်ပါ။ ပို၍ ထိန်းချုပ်နိုင်သလို ခံစားရစေနိုင်သည်။"
+     }
+    },
+    {
+     "id": "mind-02",
+     "source": "who_stress",
+     "headline": {
+      "en": "Slow breathing can calm you",
+      "mm": "ဖြည်းဖြည်း အသက်ရှူခြင်းက စိတ်ငြိမ်စေသည်"
+     },
+     "message": {
+      "en": "When stress feels strong, slowing your breathing helps your body relax.",
+      "mm": "စိတ်ဖိစီးမှု ပြင်းထန်လာသောအခါ အသက်ရှူခြင်းကို နှေးစေခြင်းက ခန္ဓာကိုယ်ကို ပြေလျော့စေသည်။"
+     },
+     "action": {
+      "en": "Breathe in slowly through your nose, then breathe out even more slowly. Repeat for 1–2 minutes.",
+      "mm": "နှာခေါင်းမှ ဖြည်းဖြည်း ရှူသွင်းပြီး ပို၍ ဖြည်းဖြည်း ရှူထုတ်ပါ။ ၁–၂ မိနစ် ထပ်ခါထပ်ခါ လုပ်ပါ။"
+     }
+    },
+    {
+     "id": "mind-03",
+     "source": "who_stress",
+     "headline": {
+      "en": "Stay connected with people",
+      "mm": "အခြားသူများနှင့် ဆက်သွယ်နေပါ"
+     },
+     "message": {
+      "en": "Talking with people you trust can reduce stress and help you cope.",
+      "mm": "ယုံကြည်ရသူများနှင့် စကားပြောခြင်းက စိတ်ဖိစီးမှုကို လျော့ကျစေပြီး ရင်ဆိုင်နိုင်စေသည်။"
+     },
+     "action": {
+      "en": "Spend a few minutes each day with a friend, relative or community group.",
+      "mm": "နေ့စဉ် မိနစ်အနည်းငယ် သူငယ်ချင်း၊ ဆွေမျိုး သို့မဟုတ် ရပ်ရွာအဖွဲ့နှင့် အချိန်ဖြုန်းပါ။"
+     }
+    },
+    {
+     "id": "mind-04",
+     "source": "who_stress",
+     "headline": {
+      "en": "Daily routines bring stability",
+      "mm": "နေ့စဉ်အလေ့အထက တည်ငြိမ်မှု ပေးသည်"
+     },
+     "message": {
+      "en": "Regular times for meals, sleep, work and play give structure and a sense of control, especially for children.",
+      "mm": "အစားစား၊ အိပ်၊ အလုပ်လုပ်၊ ကစားရန် ပုံမှန်အချိန်များ ထားခြင်းက အထူးသဖြင့် ကလေးများအတွက် စနစ်တကျရှိမှုနှင့် ထိန်းချုပ်နိုင်မှု ခံစားချက် ပေးသည်။"
+     },
+     "action": {
+      "en": "Keep simple routines, such as set times for meals, play and bed.",
+      "mm": "အစားစားချိန်၊ ကစားချိန်၊ အိပ်ချိန် သတ်မှတ်ခြင်းကဲ့သို့ ရိုးရှင်းသော အလေ့အထများ ထားပါ။"
+     }
+    },
+    {
+     "id": "mind-05",
+     "source": "unicef_children",
+     "headline": {
+      "en": "Children need calm listening",
+      "mm": "ကလေးများကို အေးဆေးစွာ နားထောင်ပေးပါ"
+     },
+     "message": {
+      "en": "Children often show stress through behaviour, such as clinging, bedwetting or anger, rather than words.",
+      "mm": "ကလေးများသည် စိတ်ဖိစီးမှုကို စကားထက် အပြုအမူဖြင့် ပြတတ်သည် – ဥပမာ ကပ်တွယ်နေခြင်း၊ အိပ်ရာစိုခြင်း၊ ဒေါသထွက်ခြင်း။"
+     },
+     "action": {
+      "en": "Listen without judging, reassure them they are safe with you, and make time to play together.",
+      "mm": "အပြစ်မတင်ဘဲ နားထောင်ပါ၊ သင်နှင့်အတူ ဘေးကင်းကြောင်း စိတ်ချစေပါ၊ အတူကစားရန် အချိန်ပေးပါ။"
+     }
+    },
+    {
+     "id": "mind-06",
+     "source": "who_mhgap",
+     "headline": {
+      "en": "Know when to seek help",
+      "mm": "အကူအညီ ဘယ်အချိန်ရှာရမည်ကို သိပါ"
+     },
+     "message": {
+      "en": "If distress stops you caring for yourself or your family for more than two weeks, or you have thoughts of harming yourself, you deserve support now.",
+      "mm": "စိတ်ဒုက္ခကြောင့် ကိုယ့်ကိုယ်ကို သို့မဟုတ် မိသားစုကို ရက်သတ္တပတ် နှစ်ပတ်ထက်ပို၍ မပြုစုနိုင်ခြင်း၊ သို့မဟုတ် ကိုယ့်ကိုယ်ကို ထိခိုက်စေလိုသော အတွေးရှိလျှင် ယခုပင် အကူအညီ ရယူသင့်သည်။"
+     },
+     "action": {
+      "en": "Talk to a health worker or trusted person today. If someone is in immediate danger, stay with them and get help.",
+      "mm": "ယနေ့ပင် ကျန်းမာရေးဝန်ထမ်း သို့မဟုတ် ယုံကြည်ရသူနှင့် စကားပြောပါ။ တစ်စုံတစ်ဦး ချက်ချင်းအန္တရာယ်ရှိနေလျှင် ၎င်းနှင့်အတူနေပြီး အကူအညီ ရှာပါ။"
+     }
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "icon": "food",
+   "tone": "food",
+   "title": {
+    "en": "Food & nutrition",
+    "mm": "အစားအသောက်နှင့် အာဟာရ"
+   },
+   "cards": [
+    {
+     "id": "food-01",
+     "source": "who_food",
+     "headline": {
+      "en": "Keep raw and cooked food apart",
+      "mm": "အစိမ်းနှင့် ချက်ပြီးအစာကို ခွဲထားပါ"
+     },
+     "message": {
+      "en": "Raw meat, fish and eggs can carry germs that spread to cooked food.",
+      "mm": "အသား၊ ငါး၊ ကြက်ဥ အစိမ်းများတွင် ချက်ပြီးအစာသို့ ကူးစက်နိုင်သော ပိုးမွှားများ ရှိနိုင်သည်။"
+     },
+     "action": {
+      "en": "Use a separate knife and board for raw meat, or wash them with soap before using them again.",
+      "mm": "အသားစိမ်းအတွက် ဓားနှင့် စဉ်းနှီးတုံး သီးခြားသုံးပါ၊ သို့မဟုတ် ပြန်မသုံးမီ ဆပ်ပြာဖြင့် ဆေးပါ။"
+     }
+    },
+    {
+     "id": "food-02",
+     "source": "who_food",
+     "headline": {
+      "en": "Cook food thoroughly",
+      "mm": "အစာကို ကျက်အောင် ချက်ပါ"
+     },
+     "message": {
+      "en": "Cook meat, chicken, fish and eggs until no pink remains and juices run clear.",
+      "mm": "အသား၊ ကြက်သား၊ ငါးနှင့် ကြက်ဥကို ပန်းရောင်မကျန်တော့ဘဲ အရည်ကြည်လာသည်အထိ ချက်ပါ။"
+     },
+     "action": {
+      "en": "Reheat leftover soups and stews until they boil before eating.",
+      "mm": "ကျန်သော ဟင်းချို၊ ဟင်းများကို မစားမီ ဆူပွက်သည်အထိ ပြန်နွှေးပါ။"
+     }
+    },
+    {
+     "id": "food-03",
+     "source": "who_food",
+     "headline": {
+      "en": "Don't leave cooked food out",
+      "mm": "ချက်ပြီးအစာကို အပြင်တွင် ကြာကြာ မထားပါနှင့်"
+     },
+     "message": {
+      "en": "Germs grow fast in warm weather. Do not keep cooked food at room temperature for more than 2 hours.",
+      "mm": "ရာသီဥတု ပူသောအခါ ပိုးမွှားများ လျင်မြန်စွာ ပွားသည်။ ချက်ပြီးအစာကို အခန်းအပူချိန်တွင် ၂ နာရီထက် ပို၍ မထားပါနှင့်။"
+     },
+     "action": {
+      "en": "Cook what you can eat at one meal, or cover leftovers and eat them soon.",
+      "mm": "တစ်နပ်စာ စားနိုင်သလောက်သာ ချက်ပါ၊ သို့မဟုတ် ကျန်သည်ကို အုပ်ထားပြီး မကြာမီ စားပါ။"
+     }
+    },
+    {
+     "id": "food-04",
+     "source": "who_diet",
+     "headline": {
+      "en": "Add vegetables and fruit",
+      "mm": "ဟင်းသီးဟင်းရွက်နှင့် အသီးအနှံ ထည့်စားပါ"
+     },
+     "message": {
+      "en": "WHO advises at least 400 g of fruit and vegetables a day, about 5 portions, for a healthy diet.",
+      "mm": "ကျန်းမာသော အစားအစာအတွက် WHO က နေ့စဉ် အသီးနှင့် ဟင်းသီးဟင်းရွက် အနည်းဆုံး ဂရမ် ၄၀၀ (၅ ပုံခန့်) စားရန် အကြံပြုသည်။"
+     },
+     "action": {
+      "en": "When available, add leafy greens, beans or local fruit to meals. Wash them in safe water first.",
+      "mm": "ရနိုင်သောအခါ ဟင်းရွက်စိမ်း၊ ပဲ သို့မဟုတ် ဒေသထွက်အသီးကို ထည့်စားပါ။ ဦးစွာ ဘေးကင်းသောရေဖြင့် ဆေးပါ။"
+     }
+    },
+    {
+     "id": "food-05",
+     "source": "who_salt",
+     "headline": {
+      "en": "Use less salt",
+      "mm": "ဆားကို လျှော့စားပါ"
+     },
+     "message": {
+      "en": "Adults should eat less than 5 g of salt a day, about one level teaspoon, including salt in fish paste and sauces.",
+      "mm": "လူကြီးများ နေ့စဉ် ဆား ၅ ဂရမ်အောက် (လက်ဖက်ရည်ဇွန်း တစ်ဇွန်းပြည့်ခန့်) သာ စားသင့်သည်။ ငါးပိနှင့် ငံပြာရည်ထဲရှိ ဆားလည်း ပါဝင်သည်။"
+     },
+     "action": {
+      "en": "Taste before adding salt, and use fish sauce and salty pastes sparingly.",
+      "mm": "ဆားမထည့်မီ မြည်းကြည့်ပါ၊ ငံပြာရည်နှင့် ငံသောအနှစ်များကို နည်းနည်းသာ သုံးပါ။"
+     }
+    },
+    {
+     "id": "food-06",
+     "source": "who_breastfeeding",
+     "headline": {
+      "en": "Breast milk protects babies",
+      "mm": "မိခင်နို့က ကလေးငယ်ကို ကာကွယ်ပေးသည်"
+     },
+     "message": {
+      "en": "WHO and UNICEF recommend only breast milk for the first 6 months, then breastfeeding with other foods up to 2 years or beyond.",
+      "mm": "WHO နှင့် UNICEF က ပထမ ၆ လ မိခင်နို့တစ်မျိုးတည်း တိုက်ပြီး ထို့နောက် အခြားအစာများနှင့်အတူ ၂ နှစ် သို့မဟုတ် ထို့ထက်ကြာအောင် ဆက်တိုက်ရန် အကြံပြုသည်။"
+     },
+     "action": {
+      "en": "Ask a health worker for support if breastfeeding is difficult.",
+      "mm": "နို့တိုက်ရာတွင် အခက်အခဲရှိလျှင် ကျန်းမာရေးဝန်ထမ်းထံ အကူအညီ တောင်းပါ။"
+     }
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "icon": "water",
+   "tone": "water",
+   "title": {
+    "en": "Water & hygiene",
+    "mm": "ရေနှင့် သန့်ရှင်းရေး"
+   },
+   "cards": [
+    {
+     "id": "water-01",
+     "source": "cdc_handwashing",
+     "headline": {
+      "en": "Wash hands with soap for 20 seconds",
+      "mm": "ဆပ်ပြာဖြင့် စက္ကန့် ၂၀ လက်ဆေးပါ"
+     },
+     "message": {
+      "en": "Washing with soap and water removes germs that cause diarrhoea and chest infections.",
+      "mm": "ဆပ်ပြာနှင့်ရေဖြင့် လက်ဆေးခြင်းက ဝမ်းလျှောခြင်းနှင့် အဆုတ်ရောဂါ ဖြစ်စေသော ပိုးမွှားများကို ဖယ်ရှားပေးသည်။"
+     },
+     "action": {
+      "en": "Wash after using the toilet, before cooking, before eating and after changing a baby.",
+      "mm": "အိမ်သာသုံးပြီးနောက်၊ ချက်ပြုတ်ခြင်းမပြုမီ၊ အစာမစားမီ နှင့် ကလေးအနှီးလဲပြီးနောက် လက်ဆေးပါ။"
+     }
+    },
+    {
+     "id": "water-02",
+     "source": "cdc_water",
+     "headline": {
+      "en": "Boil water when unsure",
+      "mm": "မသေချာလျှင် ရေကို ကျိုချက်ပါ"
+     },
+     "message": {
+      "en": "A rolling boil for 1 minute kills most germs (3 minutes above 2,000 m). Boiling does not remove chemicals such as arsenic.",
+      "mm": "ရေကို ၁ မိနစ် ပွက်ပွက်ဆူအောင် ကျိုခြင်းက ပိုးမွှားအများစုကို သေစေသည် (ပင်လယ်ရေမျက်နှာပြင်အထက် မီတာ ၂၀၀၀ ကျော်တွင် ၃ မိနစ်)။ ကျိုခြင်းက အာဆင်းနစ်ကဲ့သို့ ဓာတုပစ္စည်းများကို မဖယ်ရှားနိုင်ပါ။"
+     },
+     "action": {
+      "en": "Let boiled water cool with a lid on, then store it in a clean covered container.",
+      "mm": "ကျိုပြီးရေကို အဖုံးအုပ်၍ အေးစေပြီး သန့်ရှင်းသော အဖုံးပါ ကွန်တိန်နာတွင် သိမ်းပါ။"
+     }
+    },
+    {
+     "id": "water-03",
+     "source": "who_wash",
+     "headline": {
+      "en": "Store drinking water safely",
+      "mm": "သောက်ရေကို ဘေးကင်းစွာ သိမ်းပါ"
+     },
+     "message": {
+      "en": "Clean water can become dirty again if hands or cups touch it in the container.",
+      "mm": "ကွန်တိန်နာထဲတွင် လက် သို့မဟုတ် ခွက် ထိမိလျှင် သန့်ရှင်းသောရေ ပြန်ညစ်ညမ်းနိုင်သည်။"
+     },
+     "action": {
+      "en": "Keep containers covered, and pour water out or use a clean ladle kept only for that container.",
+      "mm": "ကွန်တိန်နာကို အဖုံးအုပ်ထားပါ၊ ရေကို လောင်းထုတ်ပါ သို့မဟုတ် ထိုကွန်တိန်နာအတွက်သာ သီးသန့်ထားသော သန့်ရှင်းသည့် ယောက်မ သုံးပါ။"
+     }
+    },
+    {
+     "id": "water-04",
+     "source": "cdc_heat",
+     "headline": {
+      "en": "Drink regularly, more in the heat",
+      "mm": "ပုံမှန်ရေသောက်ပါ၊ ပူလျှင် ပိုသောက်ပါ"
+     },
+     "message": {
+      "en": "How much water you need depends on age, heat, work and health. Pale yellow urine is a simple sign you are drinking enough.",
+      "mm": "လိုအပ်သော ရေပမာဏသည် အသက်၊ အပူချိန်၊ အလုပ်နှင့် ကျန်းမာရေးအလိုက် ကွာခြားသည်။ ဆီးအဝါဖျော့ဖျော့သည် လုံလောက်စွာ သောက်နေကြောင်း ရိုးရှင်းသော လက္ခဏာဖြစ်သည်။"
+     },
+     "action": {
+      "en": "Offer safe water often to children and older people. If you have a heart or kidney condition, follow your health worker's fluid advice.",
+      "mm": "ကလေးများနှင့် သက်ကြီးများကို ဘေးကင်းသောရေ မကြာခဏ တိုက်ပါ။ နှလုံး သို့မဟုတ် ကျောက်ကပ်ရောဂါရှိလျှင် ကျန်းမာရေးဝန်ထမ်း၏ ရေသောက်ပမာဏ အကြံပြုချက်ကို လိုက်နာပါ။"
+     }
+    },
+    {
+     "id": "water-05",
+     "source": "who_diarrhoea",
+     "headline": {
+      "en": "Diarrhoea: replace lost fluids",
+      "mm": "ဝမ်းလျှောလျှင် ဆုံးရှုံးသောရေဓာတ် ပြန်ဖြည့်ပါ"
+     },
+     "message": {
+      "en": "Oral rehydration solution (ORS) replaces the water and salts lost in diarrhoea. Keep feeding and breastfeeding.",
+      "mm": "ဓာတ်ဆားရည် (ORS) သည် ဝမ်းလျှောစဉ် ဆုံးရှုံးသော ရေနှင့် ဆားဓာတ်များကို ပြန်ဖြည့်ပေးသည်။ အစာကျွေးခြင်းနှင့် နို့တိုက်ခြင်း ဆက်လုပ်ပါ။"
+     },
+     "action": {
+      "en": "Mix ORS with safe water as the packet says. Get help quickly if there is blood in stools, the person cannot drink, or a child is very sleepy.",
+      "mm": "ORS ကို ထုပ်ပေါ်ရှိ ညွှန်ကြားချက်အတိုင်း ဘေးကင်းသောရေဖြင့် ဖျော်ပါ။ ဝမ်းတွင် သွေးပါလျှင်၊ ရေမသောက်နိုင်လျှင် သို့မဟုတ် ကလေး အလွန်အိပ်ငိုက်နေလျှင် အမြန် အကူအညီ ရယူပါ။"
+     }
+    },
+    {
+     "id": "water-06",
+     "source": "who_sanitation",
+     "headline": {
+      "en": "Use a latrine, every time",
+      "mm": "အိမ်သာကို အမြဲ သုံးပါ"
+     },
+     "message": {
+      "en": "Safe disposal of stools, including children's, stops germs reaching water and food.",
+      "mm": "ကလေးများ၏ မစင်အပါအဝင် မစင်ကို ဘေးကင်းစွာ စွန့်ပစ်ခြင်းက ပိုးမွှားများ ရေနှင့် အစာထဲ ရောက်ခြင်းကို တားဆီးသည်။"
+     },
+     "action": {
+      "en": "Put children's stools in the latrine, then wash your hands with soap.",
+      "mm": "ကလေး၏ မစင်ကို အိမ်သာထဲ စွန့်ပစ်ပြီး ဆပ်ပြာဖြင့် လက်ဆေးပါ။"
+     }
+    }
+   ]
+  },
+  {
+   "id": "care",
+   "icon": "patient",
+   "tone": "care",
+   "title": {
+    "en": "Continuity of care",
+    "mm": "ကုသမှု ဆက်လက်ရရှိရေး"
+   },
+   "cards": [
+    {
+     "id": "care-01",
+     "source": "who_continuity",
+     "headline": {
+      "en": "Keep taking long-term medicines",
+      "mm": "ရေရှည်ဆေးများကို ဆက်သောက်ပါ"
+     },
+     "message": {
+      "en": "For conditions like high blood pressure, diabetes, HIV or TB, stopping medicines suddenly can be harmful.",
+      "mm": "သွေးတိုး၊ ဆီးချို၊ HIV သို့မဟုတ် တီဘီ ကဲ့သို့ ရောဂါများအတွက် ဆေးကို ရုတ်တရက် ရပ်ခြင်းသည် အန္တရာယ်ရှိနိုင်သည်။"
+     },
+     "action": {
+      "en": "Do not stop or change medicines yourself. Ask for a refill before you run out.",
+      "mm": "ဆေးကို ကိုယ်တိုင် မရပ်ပါနှင့်၊ မပြောင်းပါနှင့်။ ဆေးမကုန်မီ ထပ်မံ တောင်းယူပါ။"
+     }
+    },
+    {
+     "id": "care-02",
+     "source": "who_continuity",
+     "headline": {
+      "en": "Keep your health papers together",
+      "mm": "ကျန်းမာရေး စာရွက်စာတမ်းများကို စုထားပါ"
+     },
+     "message": {
+      "en": "A medicine list, vaccination card and clinic papers help any health worker care for you, even after you move.",
+      "mm": "ဆေးစာရင်း၊ ကာကွယ်ဆေးကတ်နှင့် ဆေးခန်းစာရွက်များက နေရာပြောင်းပြီးနောက်ပင် မည်သည့် ကျန်းမာရေးဝန်ထမ်းမဆို သင့်ကို ပြုစုရာတွင် အထောက်အကူ ဖြစ်စေသည်။"
+     },
+     "action": {
+      "en": "Keep them in a waterproof bag, and take photos if you have a phone.",
+      "mm": "ရေစိုခံအိတ်ထဲ ထည့်ထားပြီး ဖုန်းရှိလျှင် ဓာတ်ပုံရိုက်ထားပါ။"
+     }
+    },
+    {
+     "id": "care-03",
+     "source": "who_immunization",
+     "headline": {
+      "en": "Keep children's vaccines up to date",
+      "mm": "ကလေးများ၏ ကာကွယ်ဆေးကို အချိန်မီ ထိုးပါ"
+     },
+     "message": {
+      "en": "Vaccines protect children from measles, polio, diphtheria and other serious diseases. Missed doses can often be caught up.",
+      "mm": "ကာကွယ်ဆေးများက ကလေးများကို ဝက်သက်၊ ပိုလီယို၊ ဆုံဆို့နာ နှင့် အခြားပြင်းထန်သော ရောဂါများမှ ကာကွယ်ပေးသည်။ လွတ်သွားသော အကြိမ်များကို များသောအားဖြင့် နောက်မှ ပြန်ထိုးနိုင်သည်။"
+     },
+     "action": {
+      "en": "Bring the vaccination card to the health post and ask which doses are due.",
+      "mm": "ကာကွယ်ဆေးကတ်ကို ကျန်းမာရေးဌာနသို့ ယူလာပြီး မည်သည့်အကြိမ် ထိုးရန်ကျန်သည်ကို မေးပါ။"
+     }
+    },
+    {
+     "id": "care-04",
+     "source": "who_ncd",
+     "headline": {
+      "en": "High blood pressure is often silent",
+      "mm": "သွေးတိုးသည် လက္ခဏာမပြတတ်ပါ"
+     },
+     "message": {
+      "en": "Most people with high blood pressure feel no symptoms. A simple check is the only way to know.",
+      "mm": "သွေးတိုးရှိသူ အများစုမှာ လက္ခဏာ မခံစားရပါ။ ရိုးရှင်းသော တိုင်းတာစစ်ဆေးမှုသာ သိနိုင်သည့် နည်းလမ်းဖြစ်သည်။"
+     },
+     "action": {
+      "en": "Ask for a blood pressure check at the health post, especially if you are over 40 or have had high readings before.",
+      "mm": "အထူးသဖြင့် အသက် ၄၀ ကျော်လျှင် သို့မဟုတ် ယခင်က သွေးပေါင်မြင့်ခဲ့လျှင် ကျန်းမာရေးဌာနတွင် သွေးပေါင်တိုင်းရန် တောင်းဆိုပါ။"
+     }
+    },
+    {
+     "id": "care-05",
+     "source": "who_tb",
+     "headline": {
+      "en": "Cough for 2 weeks? Get checked",
+      "mm": "၂ ပတ် ချောင်းဆိုးနေလျှင် စစ်ဆေးပါ"
+     },
+     "message": {
+      "en": "A cough lasting 2 weeks or more, with fever, night sweats or weight loss, can be a sign of TB. TB is curable with treatment.",
+      "mm": "အဖျား၊ ညဘက်ချွေးထွက်ခြင်း သို့မဟုတ် ကိုယ်အလေးချိန်ကျခြင်းနှင့်အတူ ၂ ပတ် သို့မဟုတ် ထို့ထက်ကြာ ချောင်းဆိုးခြင်းသည် တီဘီ၏ လက္ခဏာ ဖြစ်နိုင်သည်။ တီဘီသည် ကုသမှုဖြင့် ပျောက်ကင်းနိုင်သည်။"
+     },
+     "action": {
+      "en": "Visit a health worker, and cover your mouth and nose when you cough.",
+      "mm": "ကျန်းမာရေးဝန်ထမ်းထံ သွားပြပါ၊ ချောင်းဆိုးသည့်အခါ ပါးစပ်နှင့် နှာခေါင်းကို အုပ်ပါ။"
+     }
+    },
+    {
+     "id": "care-06",
+     "source": "who_anc",
+     "headline": {
+      "en": "Pregnancy check-ups protect two lives",
+      "mm": "ကိုယ်ဝန်စစ်ဆေးမှုက အသက်နှစ်ချောင်းကို ကာကွယ်သည်"
+     },
+     "message": {
+      "en": "WHO recommends at least 8 antenatal contacts, with the first in the first 12 weeks of pregnancy.",
+      "mm": "WHO က ကိုယ်ဝန်ကာလအတွင်း အနည်းဆုံး ၈ ကြိမ် ကိုယ်ဝန်စစ်ဆေးရန်နှင့် ပထမအကြိမ်ကို ကိုယ်ဝန် ပထမ ၁၂ ပတ်အတွင်း စစ်ဆေးရန် အကြံပြုသည်။"
+     },
+     "action": {
+      "en": "Visit the health post as soon as you think you may be pregnant.",
+      "mm": "ကိုယ်ဝန်ရှိနိုင်သည်ဟု ထင်သည်နှင့် ကျန်းမာရေးဌာနသို့ ချက်ချင်း သွားပါ။"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+# systemd unit for the Bio-Resilience Box web app.
+# Install:  sudo cp scripts/brb.service /etc/systemd/system/brb.service
+#           sudo systemctl daemon-reload && sudo systemctl enable --now brb
+# Logs:     journalctl -u brb -f
+#
+# This unit runs DEMO mode (synthetic data only) on all interfaces, port 8080.
+# For the real (non-demo) prototype, replace ExecStart with the TLS line below and point
+# --data-dir to /var/lib/brb. run.py refuses non-demo LAN hosting without TLS.
+[Unit]
+Description=Bio-Resilience Box (offline community health prototype)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=brb
+Group=brb
+WorkingDirectory=/opt/bio-resilience-box
+ExecStart=/opt/bio-resilience-box/.venv/bin/python run.py --demo --host 0.0.0.0 --port 8080 --data-dir /var/lib/brb-demo
+# Non-demo example:
+# ExecStart=/opt/bio-resilience-box/.venv/bin/python run.py --host 0.0.0.0 --port 8443 --data-dir /var/lib/brb --tls-cert /etc/brb/cert.pem --tls-key /etc/brb/key.pem
+Restart=on-failure
+RestartSec=3
+# Hardening: the app only needs its own folder and data directory.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/brb /var/lib/brb-demo
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
